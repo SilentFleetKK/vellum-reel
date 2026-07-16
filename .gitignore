@@ -23,6 +23,8 @@ out/
 # User media. Public demos are intentionally asset-free and use CSS fallbacks.
 /public/assets/**
 !/public/assets/.gitkeep
+!/public/assets/brand/
+!/public/assets/brand/**
 
 # Common raw media and editorial files
 *.mp3

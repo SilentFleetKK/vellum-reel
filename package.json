@@ -19,6 +19,7 @@
     "render:narrative": "node scripts/render-narrative.mjs",
     "demo:narrative": "node scripts/render-narrative.mjs --mode=quick",
     "demo:book": "node scripts/render-book.mjs --mode=quick",
+    "poster": "remotion still src/index.ts SocialPreview docs/social-preview.jpg --image-format=jpeg --jpeg-quality=92",
     "captions:estimate": "node scripts/estimate-captions.mjs",
     "captions:import": "node scripts/import-srt.mjs",
     "captions:align": "node scripts/transcribe-local.mjs",

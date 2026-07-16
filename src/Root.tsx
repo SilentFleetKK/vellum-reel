@@ -5,6 +5,7 @@ import rawNarrativeProject from '../examples/narrative-demo/project.json';
 import rawNarrativeCaptions from '../examples/narrative-demo/captions.json';
 import {BookVideo} from './video/BookVideo';
 import {NarrativeVideo} from './video/NarrativeVideo';
+import {SocialPreview} from './video/SocialPreview';
 import {BookProjectSchema, CaptionSchema, NarrativeProjectSchema} from './schema';
 
 const project = BookProjectSchema.parse(rawProject);
@@ -15,6 +16,14 @@ const narrativeCaptions = CaptionSchema.array().parse(rawNarrativeCaptions);
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="SocialPreview"
+        component={SocialPreview}
+        durationInFrames={1}
+        fps={30}
+        width={1280}
+        height={640}
+      />
       <Composition
         id="BookVideo"
         component={BookVideo}

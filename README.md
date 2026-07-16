@@ -8,6 +8,8 @@
 
 </div>
 
+![VellumReel — text-first narrative video pipeline](docs/social-preview.jpg)
+
 <div align="center">
   <img src="docs/opening.jpg" width="30%" alt="VellumReel opening title" />
   <img src="docs/narrative.jpg" width="30%" alt="VellumReel narrative beat and captions" />
