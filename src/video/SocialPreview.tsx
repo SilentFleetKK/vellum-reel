@@ -1,9 +1,26 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 
-const steps = ['TEXT', 'VOICE', 'CAPTIONS', 'SHOTS', 'RENDER', 'QC'];
+const copy = {
+  zh: {
+    edition: '开源项目 · v0.3.0',
+    tagline: '文字驱动的叙事视频生产线',
+    headline: <>把书籍与长篇故事，<br />变成电影感竖屏视频。</>,
+    steps: ['文本', '旁白', '字幕', '分镜', '渲染', '验片'],
+    features: ['书籍解读', '长篇叙事', '中文字幕', '自动质检'],
+  },
+  en: {
+    edition: 'OPEN SOURCE · v0.3.0',
+    tagline: 'NARRATIVE VIDEO, SHAPED BY TEXT.',
+    headline: <>Turn books and long-form stories into<br />cinematic vertical video — reproducibly.</>,
+    steps: ['TEXT', 'VOICE', 'CAPTIONS', 'SHOTS', 'RENDER', 'QC'],
+    features: ['BOOK NOTES', 'LONG-FORM NARRATIVE', 'CHINESE CAPTIONS', 'AUTO QC'],
+  },
+} as const;
 
-export const SocialPreview: React.FC = () => {
+export const SocialPreview: React.FC<{locale?: keyof typeof copy}> = ({locale = 'zh'}) => {
+  const content = copy[locale];
+  const isZh = locale === 'zh';
   return (
     <AbsoluteFill
       style={{
@@ -43,47 +60,48 @@ export const SocialPreview: React.FC = () => {
             <span style={{transform: 'rotate(-45deg)'}}>VR</span>
           </div>
           <div>
-            <div style={{font: '700 13px/1 Inter, sans-serif', letterSpacing: 5, color: '#d3ae5d'}}>OPEN SOURCE · v0.3.0</div>
-            <div style={{marginTop: 7, fontSize: 13, letterSpacing: 2.5, color: 'rgba(246,241,230,.52)'}}>NARRATIVE VIDEO, SHAPED BY TEXT.</div>
+            <div style={{fontSize: 13, lineHeight: 1, fontWeight: 700, letterSpacing: isZh ? 3 : 5, color: '#d3ae5d'}}>{content.edition}</div>
+            <div style={{marginTop: 7, fontSize: 13, letterSpacing: isZh ? 3 : 2.5, color: 'rgba(246,241,230,.52)'}}>{content.tagline}</div>
           </div>
         </div>
 
         <h1 style={{margin: '44px 0 0', font: '700 76px/.95 Georgia, serif', letterSpacing: -2}}>VellumReel</h1>
         <div style={{marginTop: 6, color: '#d3ae5d', font: '600 28px/1.2 Songti SC, STSong, serif', letterSpacing: 8}}>卷影</div>
 
-        <p style={{margin: '24px 0 0', maxWidth: 620, fontSize: 26, lineHeight: 1.35, fontWeight: 580, letterSpacing: -.3}}>
-          Turn books and long-form stories into
-          <br />cinematic vertical video — reproducibly.
+        <p style={{margin: '24px 0 0', maxWidth: 620, fontSize: isZh ? 30 : 26, lineHeight: 1.35, fontWeight: 620, letterSpacing: isZh ? 1 : -.3}}>
+          {content.headline}
         </p>
 
         <div style={{display: 'flex', alignItems: 'center', gap: 9, marginTop: 35}}>
-          {steps.map((step, index) => (
+          {content.steps.map((step, index) => (
             <React.Fragment key={step}>
               <div
                 style={{
                   padding: '9px 12px 8px',
                   border: '1px solid rgba(211,174,93,.36)',
                   background: 'rgba(7,9,10,.58)',
-                  color: index === 0 || index === steps.length - 1 ? '#e5c779' : 'rgba(246,241,230,.72)',
-                  fontSize: 10,
+                  color: index === 0 || index === content.steps.length - 1 ? '#e5c779' : 'rgba(246,241,230,.72)',
+                  fontSize: isZh ? 12 : 10,
                   fontWeight: 750,
-                  letterSpacing: 1.2,
+                  letterSpacing: isZh ? 2 : 1.2,
                 }}
               >
                 {step}
               </div>
-              {index < steps.length - 1 ? <span style={{color: 'rgba(211,174,93,.58)', fontSize: 15}}>›</span> : null}
+              {index < content.steps.length - 1 ? <span style={{color: 'rgba(211,174,93,.58)', fontSize: 15}}>›</span> : null}
             </React.Fragment>
           ))}
         </div>
       </div>
 
       <div style={{position: 'absolute', left: 68, right: 68, bottom: 48, display: 'flex', alignItems: 'center', gap: 13}}>
-        {['BOOK NOTES', 'LONG-FORM NARRATIVE', 'CHINESE CAPTIONS', 'AUTO QC'].map((item) => (
-          <span key={item} style={{fontSize: 10, fontWeight: 700, letterSpacing: 1.5, color: 'rgba(246,241,230,.58)'}}>◆ {item}</span>
+        {content.features.map((item) => (
+          <span key={item} style={{fontSize: isZh ? 11 : 10, fontWeight: 700, letterSpacing: isZh ? 2 : 1.5, color: 'rgba(246,241,230,.58)'}}>◆ {item}</span>
         ))}
         <span style={{marginLeft: 'auto', color: 'rgba(246,241,230,.72)', font: '600 13px/1 ui-monospace, SFMono-Regular, monospace'}}>github.com/SilentFleetKK/vellum-reel</span>
       </div>
     </AbsoluteFill>
   );
 };
+
+export const SocialPreviewEn: React.FC = () => <SocialPreview locale="en" />;
